@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Typearea from '@/components/Typearea.vue';
+import Options from './components/Options.vue';
 import { ref, type Ref } from 'vue';
 
 /*
@@ -15,8 +16,13 @@ const iter: Ref<number> = ref(0);
 </script>
 
 <template>
+    <div class="spacer"></div>
+    <Options v-on:on-selection="iter++"/>
     <Typearea ref="typearea" :key="iter" v-on:on-completed="iter++"/>
 </template>
 
 <style scoped>
+.spacer {
+    height: 10vh;
+}
 </style>

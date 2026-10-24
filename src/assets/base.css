@@ -1,6 +1,8 @@
 :root {
     background-color: #111111;
     color: white;
+    --inactive: grey;
+    --active: white;
 }
 
 .correct {
@@ -12,5 +14,5 @@
 }
 
 .empty {
-    color: grey;
+    color: var(--inactive);
 }
