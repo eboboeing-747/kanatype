@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, type Ref } from 'vue';
-import { selection, lengths, isTyping } from '@/common/options.ts';
+import { selection, lengths, isTyping, renderRomaji } from '@/common/options.ts';
 
 const emit = defineEmits(['onSelection']);
 
@@ -13,13 +13,22 @@ function onSelection(length: number) {
 
 <template>
     <div class="options">
-        <button
-            v-for="length in lengths"
-            v-bind:class="length == selection ? 'active' : 'inactive'"
-            v-on:click="onSelection(length)"
-        >
-            {{ length }}
-        </button>
+        <div class="romaji">
+            <p>render romaji</p>
+            <input
+                type="checkbox"
+                v-on:change="renderRomaji = !renderRomaji"
+            >
+        </div>
+        <div class="length">
+            <button
+                v-for="length in lengths"
+                v-bind:class="length == selection ? 'active' : 'inactive'"
+                v-on:click="onSelection(length)"
+            >
+                {{ length }}
+            </button>
+        </div>
     </div>
 </template>
 
@@ -29,7 +38,18 @@ function onSelection(length: number) {
 .options {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-evenly;
+}
+
+.romaji {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.length {
+    display: flex;
+    align-items: center;
 }
 
 button {
