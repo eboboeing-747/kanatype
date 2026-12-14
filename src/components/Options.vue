@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref, type Ref } from 'vue';
+import { onMounted, ref, useTemplateRef, type Ref } from 'vue';
 import { selection, lengths, isTyping, renderRomaji } from '@/common/options.ts';
+import Palette from './Palette.vue';
+
+const palette = useTemplateRef('palette');
 
 const emit = defineEmits(['onSelection']);
 
@@ -13,6 +16,12 @@ function onSelection(length: number) {
 
 <template>
     <div class="options">
+        <div class="palette">
+           <button v-on:click="palette!.show()">
+               character palette
+           </button>
+           <Palette ref="palette" />
+        </div>
         <div class="romaji">
             <p>render romaji</p>
             <input
@@ -39,6 +48,12 @@ function onSelection(length: number) {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
+}
+
+.palette {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 
 .romaji {

@@ -1,8 +1,9 @@
 :root {
-    background-color: #111111;
-    color: white;
     --inactive: grey;
     --active: white;
+    --background: #111111;
+    background-color: var(--background);
+    color: white;
 }
 
 .correct {
