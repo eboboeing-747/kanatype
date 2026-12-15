@@ -4,7 +4,7 @@ import Syllable from '@/components/Syllable.vue'
 import { onMounted, ref, type Ref } from 'vue';
 import { generateQuiz } from '@/common/quiz';
 
-const syllables: Ref<ISyllable[]> = ref(generateQuiz());
+const syllables: Ref<string[]> = ref(generateQuiz());
 const currentFocus: Ref<number> = ref(0);
 const syllablesRef: Ref<any[]> = ref([]);
 
@@ -36,9 +36,9 @@ onMounted((): void => {
 <template>
     <div class="typearea">
         <Syllable
-            v-for="(syllable, index) in syllables"
+            v-for="(spelling, index) in syllables"
             ref="syllablesRef"
-            v-bind:syllable="syllable"
+            v-bind:spelling="spelling"
             v-bind:key="index"
             v-on:on-completed="passFocus"
         />

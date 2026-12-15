@@ -2,12 +2,16 @@
 import { ref, type Ref } from 'vue';
 import type { ISyllable } from '@/common/types';
 import Inscription from '@/components/Inscription.vue';
+import { syllablesBase } from '@/common/quiz';
 
 const emit = defineEmits(['onCompleted']);
 
 const props = defineProps<{
-    syllable: ISyllable
+    spelling: string,
 }>();
+
+const syllable: ISyllable =
+    syllablesBase.find(e => e.spelling == props.spelling)!;
 
 let status: Ref<string> = ref('empty');
 
@@ -26,14 +30,14 @@ defineExpose({ focus });
         <Inscription
             ref="inscriptionRef"
             class="letter"
-            v-bind:spelling="props.syllable.spelling"
+            v-bind:spelling="syllable.spelling"
             v-on:on-completed="(style: string) => { status = style; emit('onCompleted') }"
         />
         <div
             class="symbol"
             v-bind:class="status"
         >
-            {{ props.syllable.symbol }}
+            {{ syllable.symbol }}
         </div>
     </div>
 </template>

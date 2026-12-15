@@ -1,7 +1,7 @@
 import { type ISyllable } from "@/common/types.ts";
 import { selection } from "./options";
 
-const syllablesBase: ISyllable[] = [
+export const syllablesBase: ISyllable[] = [
     { spelling: 'a', symbol: 'あ' },
     { spelling: 'i', symbol: 'い' },
     { spelling: 'u', symbol: 'う' },
@@ -50,11 +50,13 @@ const syllablesBase: ISyllable[] = [
     { spelling: 'n', symbol: 'ん' }
 ];
 
-export function generateQuiz(): ISyllable[] {
-    let quiz: ISyllable[] = [];
+Object.freeze(syllablesBase);
+
+export function generateQuiz(): string[] {
+    let quiz: string[] = [];
 
     for (let i: number = 0; i < selection.value; i++)
-        quiz.push(syllablesBase[Math.floor(Math.random() * syllablesBase.length)]);
+        quiz.push(syllablesBase[Math.floor(Math.random() * syllablesBase.length)].spelling);
 
     return quiz;
 }
