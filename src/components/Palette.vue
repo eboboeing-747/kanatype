@@ -26,7 +26,7 @@ defineExpose({ show });
         v-if="isVisible"
     >
         <div class="body" id="body">
-            <KanaTable v-bind:table="syllablesBase" />
+            <KanaTable />
         </div>
     </div>
 </template>
@@ -47,7 +47,7 @@ defineExpose({ show });
 
 .body {
     /* display: flex; */
-    top: 10%;
+    /* top: 10%; */
     position: relative;
     /* width: 80%; */
     /* height: 50%; */

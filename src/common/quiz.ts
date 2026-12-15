@@ -38,7 +38,9 @@ export const syllablesBase: ISyllable[] = [
     { spelling: 'me', symbol: 'め' },
     { spelling: 'mo', symbol: 'も' },
     { spelling: 'ya', symbol: 'や' },
+    { spelling: '', symbol: '' },
     { spelling: 'yu', symbol: 'ゆ' },
+    { spelling: '', symbol: '' },
     { spelling: 'yo', symbol: 'よ' },
     { spelling: 'ra', symbol: 'ら' },
     { spelling: 'ri', symbol: 'り' },
@@ -46,17 +48,26 @@ export const syllablesBase: ISyllable[] = [
     { spelling: 're', symbol: 'れ' },
     { spelling: 'ro', symbol: 'ろ' },
     { spelling: 'wa', symbol: 'わ' },
+    { spelling: '', symbol: '' },
+    { spelling: '', symbol: '' },
+    { spelling: '', symbol: '' },
     { spelling: 'wo', symbol: 'を' },
-    { spelling: 'n', symbol: 'ん' }
+    { spelling: 'n', symbol: 'ん' },
+    { spelling: '', symbol: '' },
+    { spelling: '', symbol: '' },
+    { spelling: '', symbol: '' },
+    { spelling: '', symbol: '' },
 ];
 
 Object.freeze(syllablesBase);
 
 export function generateQuiz(): string[] {
     let quiz: string[] = [];
+    let syllables = syllablesBase.filter(e => e.spelling != '');
 
     for (let i: number = 0; i < selection.value; i++)
-        quiz.push(syllablesBase[Math.floor(Math.random() * syllablesBase.length)].spelling);
+        quiz.push(syllables
+              [Math.floor(Math.random() * syllables.length)].spelling);
 
     return quiz;
 }
