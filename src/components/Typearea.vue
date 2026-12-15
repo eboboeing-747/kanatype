@@ -38,7 +38,7 @@ onMounted((): void => {
         <Syllable
             v-for="(spelling, index) in syllables"
             ref="syllablesRef"
-            v-bind:spelling="spelling"
+            v-bind:romaji="spelling"
             v-bind:key="index"
             v-on:on-completed="passFocus"
         />

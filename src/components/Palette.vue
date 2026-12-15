@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { ref, type Ref } from 'vue';
-
-import { type ISyllable } from "@/common/types.ts";
 import KanaTable from './KanaTable.vue';
-import { syllablesBase } from '@/common/quiz';
 
 const isVisible: Ref<boolean> = ref(false); // TODO: set to false
 
