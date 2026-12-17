@@ -2,7 +2,7 @@
 import { ref, type Ref } from 'vue';
 import KanaTable from './KanaTable.vue';
 
-const isVisible: Ref<boolean> = ref(false); // TODO: set to false
+const isVisible: Ref<boolean> = ref(true); // TODO: set to false
 
 function onClickOutside(e: MouseEvent) {
     const body = document.getElementById('body');

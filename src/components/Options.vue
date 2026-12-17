@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, useTemplateRef, type Ref } from 'vue';
-import { selection, lengths, isTyping, renderRomaji } from '@/common/options.ts';
+import { lengthSelection, length, isTyping, renderRomaji } from '@/common/options.ts';
 import Palette from './Palette.vue';
 
 const palette = useTemplateRef('palette');
@@ -9,7 +9,7 @@ const emit = defineEmits(['onSelection']);
 
 function onSelection(length: number) {
     if (isTyping.value) { return; }
-    selection.value = length;
+    lengthSelection.value = length;
     emit('onSelection');
 }
 </script>
@@ -31,8 +31,8 @@ function onSelection(length: number) {
         </div>
         <div class="length">
             <button
-                v-for="length in lengths"
-                v-bind:class="length == selection ? 'active' : 'inactive'"
+                v-for="length in length"
+                v-bind:class="length == lengthSelection ? 'active' : 'inactive'"
                 v-on:click="onSelection(length)"
             >
                 {{ length }}
