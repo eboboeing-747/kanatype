@@ -52,29 +52,71 @@ function toggle(row: number, col: number): void {
     const key: Romaji = table[at(row, col)]!;
     symbolSelection.value[key] = !symbolSelection.value[key];
 }
+
+function isRowSelected(row: number): string {
+    const start: number = at(row, 1);
+    for (let i: number = start; i < start + width; i++) {
+        const key: Romaji | null = table[i];
+        if (!key) continue;
+        if (symbolSelection.value[key]) return 'active';
+    }
+
+    return 'inactive';
+}
+
+function isColSelected(col: number): string {
+    for (let i: number = 1; i <= height; i++) {
+        const key: Romaji | null = table[at(i, col)];
+        if (!key) continue;
+        if (symbolSelection.value[key]) return 'active';
+    }
+
+    return 'inactive';
+}
+
+function isSelected(row: number, col: number): string | null {
+    const key: Romaji | null = table[at(row, col)];
+    if (!key) return null;
+    return symbolSelection.value[key] ? 'active' : 'inactive';
+}
 </script>
 
 <template>
     <table>
         <thead>
             <tr>
-                <th><input type="checkbox" v-on:change="toggleAll"></th>
-                <th><input type="checkbox" v-on:change="toggleCol(1)"></th>
-                <th><input type="checkbox" v-on:change="toggleCol(2)"></th>
-                <th><input type="checkbox" v-on:change="toggleCol(3)"></th>
-                <th><input type="checkbox" v-on:change="toggleCol(4)"></th>
-                <th><input type="checkbox" v-on:change="toggleCol(5)"></th>
+                <th scope="col">
+                    <button
+                        class="col-select"
+                        v-on:click="toggleAll"
+                    ></button>
+                </th>
+                <th scope="col" v-for="col in width">
+                    <button
+                        :class="isColSelected(col)"
+                        class="col-select"
+                        v-on:click="toggleCol(col)"
+                    ></button>
+                </th>
             </tr>
         </thead>
+
         <tbody>
-            <tr v-for="row in Math.round(table.length / width)">
-                <th><input type="checkbox" v-on:change="toggleRow(row)"></th>
+            <tr v-for="row in height">
+                <th scope="row">
+                    <button
+                        :class="isRowSelected(row)"
+                        class="row-select"
+                        v-on:click="toggleRow(row)"
+                    ></button>
+                </th>
+
                 <td
                     v-for="col in width"
                 >
                     <button
                         class="selectable"
-                        v-bind:class="symbolSelection[table[at(row, col)]!] ? 'active': 'inactive'"
+                        v-bind:class="isSelected(row, col)"
                         v-on:click="toggle(row, col)"
                         v-if="table[at(row, col)] != null"
                     >
@@ -90,8 +132,25 @@ function toggle(row: number, col: number): void {
 
 <style scoped>
 table {
-    height: auto;
-    table-layout: auto;
+    height: 1px; /* makes select buttons width and height props work */
+}
+
+.col-select {
+    height: 25px;
+    width: 100%;
+}
+
+.row-select {
+    height: 100%;
+    width: 25px;
+}
+
+th {
+    height: 1px;
+}
+
+tr {
+    height: 100%;
 }
 
 .active {
@@ -102,7 +161,7 @@ table {
     border-color: red;
 }
 
-.selectable {
+button, .selectable {
     border-width: 2px;
     border-radius: 8px;
     border-style: solid;
