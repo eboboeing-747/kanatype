@@ -1,4 +1,4 @@
-import { lengthSelection } from "./options";
+import { lengthSelection, symbolSelection } from "./options";
 
 export type Romaji =
     'a'  | 'i'   | 'u'   | 'e'  | 'o'  |
@@ -29,7 +29,9 @@ export const syllablesBase: { [key in Romaji]: string } = Object.freeze({
 
 export function generateQuiz(): Romaji[] {
     let quiz: Romaji[] = [];
-    const syllables: Romaji[] = Object.keys(syllablesBase) as Romaji[];
+    const syllables: Romaji[] = (Object
+        .keys(symbolSelection.value) as Romaji[])
+        .filter(key => symbolSelection.value[key]) as Romaji[];
 
     for (let i: number = 0; i < lengthSelection.value; i++)
         quiz.push(syllables[Math.floor(Math.random() * syllables.length)]);

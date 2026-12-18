@@ -32,22 +32,21 @@ defineExpose({ show });
 @import '@/assets/base.css';
 
 .background {
-    width: 100vw;
-    height: 100vh;
-    background-color: #00000088;
     position: absolute;
     top: 0;
     left: 0;
     display: flex;
+    width: 100vw;
+    height: 100vh;
     justify-content: center;
+    align-items: center;
+    background-color: #00000088;
 }
 
 .body {
-    /* display: flex; */
-    /* top: 10%; */
+    display: flex;
     position: relative;
-    /* width: 80%; */
-    /* height: 50%; */
+    height: max-content;
     background-color: var(--background);
 }
 </style>
