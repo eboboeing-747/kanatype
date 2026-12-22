@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, type Ref } from 'vue';
 import KanaTable from './KanaTable.vue';
+import { options } from '@/common/options.ts';
 
 const isVisible: Ref<boolean> = ref(true); // TODO: set to false
 
@@ -23,7 +24,8 @@ defineExpose({ show });
         v-if="isVisible"
     >
         <div class="body" id="body">
-            <KanaTable />
+            <KanaTable :kana="'hiragana'"/>
+            <KanaTable :kana="'katakana'"/>
         </div>
     </div>
 </template>

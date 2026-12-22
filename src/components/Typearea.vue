@@ -2,14 +2,15 @@
 import type { ISyllable } from '@/common/types';
 import Syllable from '@/components/Syllable.vue'
 import { onMounted, ref, type Ref } from 'vue';
-import { generateQuiz, type Romaji } from '@/common/quiz';
+import { generateQuiz, type IQuizElement } from '@/common/quiz';
+import type { Romaji } from '@/common/options';
 
-const syllables: Ref<Romaji[]> = ref(generateQuiz());
+const quiz: Ref<IQuizElement[]> = ref(generateQuiz());
 const currentFocus: Ref<number> = ref(0);
 const syllablesRef: Ref<any[]> = ref([]);
 
 function isAtEnd(): boolean {
-    return currentFocus.value >= syllables.value.length;
+    return currentFocus.value >= quiz.value.length;
 }
 
 function passFocus(): void {
@@ -36,9 +37,9 @@ onMounted((): void => {
 <template>
     <div class="typearea">
         <Syllable
-            v-for="(romaji, index) in syllables"
+            v-for="(symbol, index) in quiz"
             ref="syllablesRef"
-            v-bind:romaji="romaji"
+            v-bind:quiz-element="symbol"
             v-bind:key="index"
             v-on:on-completed="passFocus"
         />

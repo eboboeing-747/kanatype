@@ -1,40 +1,73 @@
-import { lengthSelection, symbolSelection } from "./options";
+import { options } from "./options";
+import type { ISymbolSelection, Kana, Romaji } from "./options";
 
-export type Romaji =
-    'a'  | 'i'   | 'u'   | 'e'  | 'o'  |
-    'ka' | 'ki'  | 'ku'  | 'ke' | 'ko' |
-    'sa' | 'shi' | 'su'  | 'se' | 'so' |
-    'ta' | 'chi' | 'tsu' | 'te' | 'to' |
-    'na' | 'ni'  | 'nu'  | 'ne' | 'no' |
-    'ha' | 'hi'  | 'fu'  | 'he' | 'ho' |
-    'ma' | 'mi'  | 'mu'  | 'me' | 'mo' |
-    'ya' |         'yu'  |        'yo' |
-    'ra' | 'ri'  | 'ru'  | 're' | 'ro' |
-    'wa' |                        'wo' |
-    'n';
-
-export const syllablesBase: { [key in Romaji]: string } = Object.freeze({
-    'a':  'あ', 'i':   'い', 'u':   'う', 'e':  'え', 'o':  'お',
-    'ka': 'か', 'ki':  'き', 'ku':  'く', 'ke': 'け', 'ko': 'こ',
-    'sa': 'さ', 'shi': 'し', 'su':  'す', 'se': 'せ', 'so': 'そ',
-    'ta': 'た', 'chi': 'ち', 'tsu': 'つ', 'te': 'て', 'to': 'と',
-    'na': 'な', 'ni':  'に', 'nu':  'ぬ', 'ne': 'ね', 'no': 'の',
-    'ha': 'は', 'hi':  'ひ', 'fu':  'ふ', 'he': 'へ', 'ho': 'ほ',
-    'ma': 'ま', 'mi':  'み', 'mu':  'む', 'me': 'め', 'mo': 'も',
-    'ya': 'や',              'yu':  'ゆ',            'yo': 'よ',
-    'ra': 'ら', 'ri': 'り',  'ru':  'る', 're': 'れ', 'ro': 'ろ',
-    'wa': 'わ',                                      'wo': 'を',
-    'n' : 'ん',
+export const syllablesBase: ISymbolSelection<string> = Object.freeze({
+    'a':   { hiragana: 'あ', katakana: 'ア' },
+    'i':   { hiragana: 'い', katakana: 'イ' },
+    'u':   { hiragana: 'う', katakana: 'ウ' },
+    'e':   { hiragana: 'え', katakana: 'エ' },
+    'o':   { hiragana: 'お', katakana: 'オ' },
+    'ka':  { hiragana: 'か', katakana: 'カ' },
+    'ki':  { hiragana: 'き', katakana: 'キ' },
+    'ku':  { hiragana: 'く', katakana: 'ク' },
+    'ke':  { hiragana: 'け', katakana: 'ケ' },
+    'ko':  { hiragana: 'こ', katakana: 'コ' },
+    'sa':  { hiragana: 'さ', katakana: 'サ' },
+    'shi': { hiragana: 'し', katakana: 'シ' },
+    'su':  { hiragana: 'す', katakana: 'ス' },
+    'se':  { hiragana: 'せ', katakana: 'セ' },
+    'so':  { hiragana: 'そ', katakana: 'ソ' },
+    'ta':  { hiragana: 'た', katakana: 'タ' },
+    'chi': { hiragana: 'ち', katakana: 'チ' },
+    'tsu': { hiragana: 'つ', katakana: 'ツ' },
+    'te':  { hiragana: 'て', katakana: 'テ' },
+    'to':  { hiragana: 'と', katakana: 'ト' },
+    'na':  { hiragana: 'な', katakana: 'ナ' },
+    'ni':  { hiragana: 'に', katakana: 'ニ' },
+    'nu':  { hiragana: 'ぬ', katakana: 'ヌ' },
+    'ne':  { hiragana: 'ね', katakana: 'ネ' },
+    'no':  { hiragana: 'の', katakana: 'ノ' },
+    'ha':  { hiragana: 'は', katakana: 'ハ' },
+    'hi':  { hiragana: 'ひ', katakana: 'ヒ' },
+    'fu':  { hiragana: 'ふ', katakana: 'フ' },
+    'he':  { hiragana: 'へ', katakana: 'ヘ' },
+    'ho':  { hiragana: 'ほ', katakana: 'ホ' },
+    'ma':  { hiragana: 'ま', katakana: 'マ' },
+    'mi':  { hiragana: 'み', katakana: 'ミ' },
+    'mu':  { hiragana: 'む', katakana: 'ム' },
+    'me':  { hiragana: 'め', katakana: 'メ' },
+    'mo':  { hiragana: 'も', katakana: 'モ' },
+    'ya':  { hiragana: 'や', katakana: 'ヤ' },
+    'yu':  { hiragana: 'ゆ', katakana: 'ユ' },
+    'yo':  { hiragana: 'よ', katakana: 'ヨ' },
+    'ra':  { hiragana: 'ら', katakana: 'ラ' },
+    'ri':  { hiragana: 'り', katakana: 'リ' },
+    'ru':  { hiragana: 'る', katakana: 'ル' },
+    're':  { hiragana: 'れ', katakana: 'レ' },
+    'ro':  { hiragana: 'ろ', katakana: 'ロ' },
+    'wa':  { hiragana: 'わ', katakana: 'ワ' },
+    'wo':  { hiragana: 'を', katakana: 'ヲ' },
+    'n':   { hiragana: 'ん', katakana: 'ン' },
 });
 
-export function generateQuiz(): Romaji[] {
-    let quiz: Romaji[] = [];
-    const syllables: Romaji[] = (Object
-        .keys(symbolSelection.value) as Romaji[])
-        .filter(key => symbolSelection.value[key]) as Romaji[];
+export type IQuizElement = {
+    key: Romaji,
+    kana: Kana,
+}
 
-    for (let i: number = 0; i < lengthSelection.value; i++)
-        quiz.push(syllables[Math.floor(Math.random() * syllables.length)]);
+export function generateQuiz(): IQuizElement[] {
+    let quiz: IQuizElement[] = [];
+    const syllables: Romaji[] = (Object
+        .keys(options.symbols.value) as Romaji[])
+        .filter(key => options.symbols.value[key]) as Romaji[];
+
+    for (const kana of ['hiragana', 'katakana'] as Kana[]) {
+        for (let i: number = 0; i < options.length.value; i++) {
+            const key: Romaji =
+                syllables[Math.floor(Math.random() * syllables.length)];
+            quiz.push({ key: key, kana: kana });
+        }
+    }
 
     return quiz;
 }
