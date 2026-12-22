@@ -2,9 +2,9 @@
 import type { ISyllable } from '@/common/types';
 import Syllable from '@/components/Syllable.vue'
 import { onMounted, ref, type Ref } from 'vue';
-import { generateQuiz } from '@/common/quiz';
+import { generateQuiz, type Romaji } from '@/common/quiz';
 
-const syllables: Ref<ISyllable[]> = ref(generateQuiz());
+const syllables: Ref<Romaji[]> = ref(generateQuiz());
 const currentFocus: Ref<number> = ref(0);
 const syllablesRef: Ref<any[]> = ref([]);
 
@@ -36,9 +36,9 @@ onMounted((): void => {
 <template>
     <div class="typearea">
         <Syllable
-            v-for="(syllable, index) in syllables"
+            v-for="(romaji, index) in syllables"
             ref="syllablesRef"
-            v-bind:syllable="syllable"
+            v-bind:romaji="romaji"
             v-bind:key="index"
             v-on:on-completed="passFocus"
         />

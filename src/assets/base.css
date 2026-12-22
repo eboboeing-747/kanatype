@@ -1,5 +1,8 @@
 :root {
-    background-color: #111111;
+    --inactive: grey;
+    --active: white;
+    --background: #111111;
+    background-color: var(--background);
     color: white;
 }
 
@@ -12,5 +15,5 @@
 }
 
 .empty {
-    color: grey;
+    color: var(--inactive);
 }

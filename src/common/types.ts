@@ -1,4 +1,6 @@
+import type { Romaji } from "./quiz";
+
 export interface ISyllable {
-    spelling: string,
+    romaji: Romaji,
     symbol: string
 }

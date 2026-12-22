@@ -1,59 +1,40 @@
-import { type ISyllable } from "@/common/types.ts";
+import { lengthSelection, symbolSelection } from "./options";
 
-const syllablesBase: ISyllable[] = [
-    { spelling: 'a', symbol: 'あ' },
-    { spelling: 'i', symbol: 'い' },
-    { spelling: 'u', symbol: 'う' },
-    { spelling: 'e', symbol: 'え' },
-    { spelling: 'o', symbol: 'お' },
-    { spelling: 'ka', symbol: 'か' },
-    { spelling: 'ki', symbol: 'き' },
-    { spelling: 'ku', symbol: 'く' },
-    { spelling: 'ke', symbol: 'け' },
-    { spelling: 'ko', symbol: 'こ' },
-    { spelling: 'sa', symbol: 'さ' },
-    { spelling: 'shi', symbol: 'し' },
-    { spelling: 'su', symbol: 'す' },
-    { spelling: 'se', symbol: 'せ' },
-    { spelling: 'so', symbol: 'そ' },
-    { spelling: 'ta', symbol: 'た' },
-    { spelling: 'chi', symbol: 'ち' },
-    { spelling: 'tsu', symbol: 'つ' },
-    { spelling: 'te', symbol: 'て' },
-    { spelling: 'to', symbol: 'と' },
-    { spelling: 'na', symbol: 'な' },
-    { spelling: 'ni', symbol: 'に' },
-    { spelling: 'nu', symbol: 'ぬ' },
-    { spelling: 'ne', symbol: 'ね' },
-    { spelling: 'no', symbol: 'の' },
-    { spelling: 'ha', symbol: 'は' },
-    { spelling: 'hi', symbol: 'ひ' },
-    { spelling: 'fu', symbol: 'ふ' },
-    { spelling: 'he', symbol: 'へ' },
-    { spelling: 'ho', symbol: 'ほ' },
-    { spelling: 'ma', symbol: 'ま' },
-    { spelling: 'mi', symbol: 'み' },
-    { spelling: 'mu', symbol: 'む' },
-    { spelling: 'me', symbol: 'め' },
-    { spelling: 'mo', symbol: 'も' },
-    { spelling: 'ya', symbol: 'や' },
-    { spelling: 'yu', symbol: 'ゆ' },
-    { spelling: 'yo', symbol: 'よ' },
-    { spelling: 'ra', symbol: 'ら' },
-    { spelling: 'ri', symbol: 'り' },
-    { spelling: 'ru', symbol: 'る' },
-    { spelling: 're', symbol: 'れ' },
-    { spelling: 'ro', symbol: 'ろ' },
-    { spelling: 'wa', symbol: 'わ' },
-    { spelling: 'wo', symbol: 'を' },
-    { spelling: 'n', symbol: 'ん' }
-];
+export type Romaji =
+    'a'  | 'i'   | 'u'   | 'e'  | 'o'  |
+    'ka' | 'ki'  | 'ku'  | 'ke' | 'ko' |
+    'sa' | 'shi' | 'su'  | 'se' | 'so' |
+    'ta' | 'chi' | 'tsu' | 'te' | 'to' |
+    'na' | 'ni'  | 'nu'  | 'ne' | 'no' |
+    'ha' | 'hi'  | 'fu'  | 'he' | 'ho' |
+    'ma' | 'mi'  | 'mu'  | 'me' | 'mo' |
+    'ya' |         'yu'  |        'yo' |
+    'ra' | 'ri'  | 'ru'  | 're' | 'ro' |
+    'wa' |                        'wo' |
+    'n';
 
-export function generateQuiz(): ISyllable[] {
-    let quiz: ISyllable[] = [];
+export const syllablesBase: { [key in Romaji]: string } = Object.freeze({
+    'a':  'あ', 'i':   'い', 'u':   'う', 'e':  'え', 'o':  'お',
+    'ka': 'か', 'ki':  'き', 'ku':  'く', 'ke': 'け', 'ko': 'こ',
+    'sa': 'さ', 'shi': 'し', 'su':  'す', 'se': 'せ', 'so': 'そ',
+    'ta': 'た', 'chi': 'ち', 'tsu': 'つ', 'te': 'て', 'to': 'と',
+    'na': 'な', 'ni':  'に', 'nu':  'ぬ', 'ne': 'ね', 'no': 'の',
+    'ha': 'は', 'hi':  'ひ', 'fu':  'ふ', 'he': 'へ', 'ho': 'ほ',
+    'ma': 'ま', 'mi':  'み', 'mu':  'む', 'me': 'め', 'mo': 'も',
+    'ya': 'や',              'yu':  'ゆ',            'yo': 'よ',
+    'ra': 'ら', 'ri': 'り',  'ru':  'る', 're': 'れ', 'ro': 'ろ',
+    'wa': 'わ',                                      'wo': 'を',
+    'n' : 'ん',
+});
 
-    for (let i: number = 0; i < 10; i++)
-        quiz.push(syllablesBase[Math.floor(Math.random() * syllablesBase.length)]);
+export function generateQuiz(): Romaji[] {
+    let quiz: Romaji[] = [];
+    const syllables: Romaji[] = (Object
+        .keys(symbolSelection.value) as Romaji[])
+        .filter(key => symbolSelection.value[key]) as Romaji[];
+
+    for (let i: number = 0; i < lengthSelection.value; i++)
+        quiz.push(syllables[Math.floor(Math.random() * syllables.length)]);
 
     return quiz;
 }

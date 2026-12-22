@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref, type Ref } from 'vue'
+import { renderRomaji } from '@/common/options';
 
 const emit = defineEmits(['onCompleted']);
 
 const props = defineProps<{
-    spelling: string
+    spelling: string,
 }>();
 
 function isAlpha (char: string): boolean {
@@ -46,14 +47,11 @@ function updateInput(event: KeyboardEvent): void {
         unfocus('correct');
 }
 
-function isCorrect(letter: string, index: number): string {
-    if (index > input.value.length - 1)
-        return 'empty';
-
-    if (input.value[index] === letter)
-        return 'correct';
-    else
-        return 'incorrect';
+function getClass(letter: string, index: number): string {
+    if (!renderRomaji.value) return 'hidden';
+    if (index > input.value.length - 1) return 'empty';
+    if (input.value[index] === letter) return 'correct';
+    else return 'incorrect';
 }
 
 function unfocus(style: string): void {
@@ -76,7 +74,7 @@ onMounted(() => {
     <div class="text">
         <div
             v-for="(letter, index) in props.spelling"
-            v-bind:class="isCorrect(letter, index)"
+            v-bind:class="getClass(letter, index)"
         >
             {{ letter }}
         </div>
@@ -87,6 +85,10 @@ onMounted(() => {
 .text {
     display: flex;
     flex-direction: row;
+}
+
+.hidden {
+    color: transparent;
 }
 </style>
 
