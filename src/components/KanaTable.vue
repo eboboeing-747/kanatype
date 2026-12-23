@@ -140,7 +140,8 @@ function getQuizElement(row: number, col: number): IQuizElement {
                         v-if="table[at(row, col)] != null"
                     >
                         <Syllable
-                            v-bind:quiz-element="getQuizElement(row, col)"
+                            :quiz-element="getQuizElement(row, col)"
+                            :is-first="false"
                         />
                     </button>
                 </td>

@@ -6,7 +6,10 @@ import { syllablesBase, type IQuizElement } from '@/common/quiz';
 
 const emit = defineEmits(['onCompleted']);
 
-const props = defineProps<{ quizElement: IQuizElement }>();
+const props = defineProps<{
+    quizElement: IQuizElement,
+    isFirst: boolean,
+}>();
 
 const syllable: ISyllable = {
     romaji: props.quizElement.key,
@@ -18,8 +21,7 @@ let status: Ref<string> = ref('empty');
 const inscriptionRef: Ref<InstanceType<typeof Inscription> | null> = ref(null);
 
 function focus(): void {
-    if (inscriptionRef.value)
-        inscriptionRef.value.focus();
+    if (inscriptionRef.value) inscriptionRef.value.focus();
 }
 
 defineExpose({ focus });
@@ -30,7 +32,8 @@ defineExpose({ focus });
         <Inscription
             ref="inscriptionRef"
             class="letter"
-            v-bind:spelling="syllable.romaji"
+            :spelling="syllable.romaji"
+            :is-first="props.isFirst"
             v-on:on-completed="(style: string) => { status = style; emit('onCompleted') }"
         />
         <div
@@ -61,5 +64,5 @@ defineExpose({ focus });
 </style>
 
 <style>
-@import '@/assets/base.css'
+@import '@/assets/base.css';
 </style>

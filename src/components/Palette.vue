@@ -24,8 +24,8 @@ defineExpose({ show });
         v-if="isVisible"
     >
         <div class="body" id="body">
-            <KanaTable :kana="'hiragana'"/>
-            <KanaTable :kana="'katakana'"/>
+            <KanaTable class="table" :kana="'hiragana'"/>
+            <KanaTable class="table" :kana="'katakana'"/>
         </div>
     </div>
 </template>
@@ -50,5 +50,10 @@ defineExpose({ show });
     position: relative;
     height: max-content;
     background-color: var(--background);
+    border-radius: 8px;
+}
+
+.table {
+    margin: 10px;
 }
 </style>

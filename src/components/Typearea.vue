@@ -4,6 +4,7 @@ import Syllable from '@/components/Syllable.vue'
 import { onMounted, ref, type Ref } from 'vue';
 import { generateQuiz, type IQuizElement } from '@/common/quiz';
 import type { Romaji } from '@/common/options';
+import { next, seil, start, stats } from '@/common/stats';
 
 const quiz: Ref<IQuizElement[]> = ref(generateQuiz());
 const currentFocus: Ref<number> = ref(0);
@@ -17,8 +18,10 @@ function passFocus(): void {
     currentFocus.value++;
 
     if (isAtEnd()) {
+        seil();
         reGenerate();
     } else {
+        next();
         syllablesRef.value[currentFocus.value].focus();
     }
 }
@@ -40,9 +43,13 @@ onMounted((): void => {
             v-for="(symbol, index) in quiz"
             ref="syllablesRef"
             v-bind:quiz-element="symbol"
+            v-bind:is-first="index == 1"
             v-bind:key="index"
             v-on:on-completed="passFocus"
         />
+    </div>
+    <div v-for="stat in stats">
+        {{ stat }}
     </div>
 </template>
 

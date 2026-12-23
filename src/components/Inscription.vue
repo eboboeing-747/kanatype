@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { options } from '@/common/options';
+import { start } from '@/common/stats';
 import { onMounted, ref, type Ref } from 'vue'
 
 const emit = defineEmits(['onCompleted']);
 
 const props = defineProps<{
     spelling: string,
+    isFirst: boolean,
 }>();
 
 function isAlpha (char: string): boolean {
@@ -27,24 +29,18 @@ function isCompleted(): boolean {
 }
 
 function updateInput(event: KeyboardEvent): void {
-    if (event.key === "Enter")
-        unfocus('incorrect');
+    if (event.key === "Enter") unfocus('incorrect');
 
     if (event.key === "Backspace") {
         input.value.pop();
         return;
     }
 
-    if (!isAlpha(event.key))
-        return;
-
-    if (input.value.length >= props.spelling.length)
-        return;
-
+    if (!isAlpha(event.key)) return;
+    if (input.value.length == 0) start();
+    if (input.value.length >= props.spelling.length) return;
     input.value.push(event.key);
-
-    if (isCompleted())
-        unfocus('correct');
+    if (isCompleted()) unfocus('correct');
 }
 
 function getClass(letter: string, index: number): string {
