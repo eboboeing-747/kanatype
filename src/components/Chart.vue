@@ -11,8 +11,21 @@ use([TitleComponent, TooltipComponent, LegendComponent, LineChart, CanvasRendere
 </script>
 
 <template>
-    <VChart :option="option" :autoresize="true" />
+    <div>
+        <VChart class="chart" :option="option" :autoresize="true" />
+    </div>
 </template>
 
 <style scoped>
+div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 300px;
+    width: 50%;
+}
+
+.chart {
+    width: 60%;
+}
 </style>

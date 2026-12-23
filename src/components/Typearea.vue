@@ -5,7 +5,6 @@ import { onMounted, ref, type Ref } from 'vue';
 import { generateQuiz, type IQuizElement } from '@/common/quiz';
 import type { Romaji } from '@/common/options';
 import { next, seil, start, stats } from '@/common/stats';
-import Chart from '@/components/Chart.vue';
 
 const quiz: Ref<IQuizElement[]> = ref(generateQuiz());
 const currentFocus: Ref<number> = ref(0);
@@ -49,10 +48,6 @@ onMounted((): void => {
             v-on:on-completed="passFocus"
         />
     </div>
-    <Chart class="chart"/>
-    <div v-for="stat in stats">
-        {{ stat }}
-    </div>
 </template>
 
 <style scoped>
@@ -60,9 +55,5 @@ onMounted((): void => {
     display: flex;
     flex-direction: row;
     justify-content: center;
-}
-
-.chart {
-    height: 300px;
 }
 </style>

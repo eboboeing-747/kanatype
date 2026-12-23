@@ -2,6 +2,7 @@
 import Typearea from '@/components/Typearea.vue';
 import Options from './components/Options.vue';
 import { ref, type Ref } from 'vue';
+import Chart from '@/components/Chart.vue';
 
 /*
  * why is there this iter?
@@ -19,10 +20,15 @@ const iter: Ref<number> = ref(0);
     <div class="spacer"></div>
     <Options v-on:on-selection="iter++"/>
     <Typearea ref="typearea" :key="iter" v-on:on-completed="iter++"/>
+    <Chart class="chart"/>
 </template>
 
 <style scoped>
 .spacer {
     height: 10vh;
+}
+
+.chart {
+    width: 100%;
 }
 </style>
