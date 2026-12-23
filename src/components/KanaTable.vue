@@ -56,25 +56,35 @@ function toggle(row: number, col: number): void {
     options.symbols.value[key][kana] = !options.symbols.value[key][kana];
 }
 
+function isAllSelected(): string {
+    for (let i: number = 0; i < table.length; i++) {
+        const key: Romaji | null = table[i];
+        if (!key) continue;
+        if (!options.symbols.value[key][kana]) return 'inactive';
+    }
+
+    return 'active';
+}
+
 function isRowSelected(row: number): string {
     const start: number = at(row, 1);
     for (let i: number = start; i < start + width; i++) {
         const key: Romaji | null = table[i];
         if (!key) continue;
-        if (options.symbols.value[key][kana]) return 'active';
+        if (!options.symbols.value[key][kana]) return 'inactive';
     }
 
-    return 'inactive';
+    return 'active';
 }
 
 function isColSelected(col: number): string {
     for (let i: number = 1; i <= height; i++) {
         const key: Romaji | null = table[at(i, col)];
         if (!key) continue;
-        if (options.symbols.value[key][kana]) return 'active';
+        if (!options.symbols.value[key][kana]) return 'inactive';
     }
 
-    return 'inactive';
+    return 'active';
 }
 
 function isSelected(row: number, col: number): string | null {
@@ -95,6 +105,7 @@ function getQuizElement(row: number, col: number): IQuizElement {
             <tr>
                 <th scope="col">
                     <button
+                        :class="isAllSelected()"
                         class="col-select"
                         v-on:click="toggleAll"
                     ></button>
