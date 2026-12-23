@@ -2,17 +2,15 @@
 import { ref, type Ref } from 'vue';
 import type { ISyllable } from '@/common/types';
 import Inscription from '@/components/Inscription.vue';
-import { syllablesBase, type Romaji } from '@/common/quiz';
+import { syllablesBase, type IQuizElement } from '@/common/quiz';
 
 const emit = defineEmits(['onCompleted']);
 
-const props = defineProps<{
-    romaji: Romaji,
-}>();
+const props = defineProps<{ quizElement: IQuizElement }>();
 
 const syllable: ISyllable = {
-    romaji: props.romaji,
-    symbol: syllablesBase[props.romaji]
+    romaji: props.quizElement.key,
+    symbol: syllablesBase[props.quizElement.key][props.quizElement.kana],
 };
 
 let status: Ref<string> = ref('empty');

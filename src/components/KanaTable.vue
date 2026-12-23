@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { type Romaji } from '@/common/quiz';
+import type { IQuizElement } from '@/common/quiz.ts';
 import Syllable from './Syllable.vue';
-import { symbolSelection } from '@/common/options.ts';
+import { options, type Kana, type Romaji } from '@/common/options.ts';
+
+const props = defineProps<{ kana: Kana }>();
+const kana = props.kana;
 
 const table: (Romaji | null)[] = [
     'a',   'i',   'u',   'e',   'o',
@@ -27,15 +30,15 @@ function at(row: number, col: number): number {
 let isAllToggled: boolean = true;
 function toggleAll(): void {
     isAllToggled = !isAllToggled;
-    for (const key in symbolSelection.value)
-        symbolSelection.value[key as Romaji] = isAllToggled;
+    for (const key in options.symbols.value)
+        options.symbols.value[key as Romaji][kana] = isAllToggled;
 }
 
 function toggleCol(col: number): void {
     for (let i = 0; i <= height; i++) {
         const key: Romaji | null = table[at(i, col)];
         if (!key) continue;
-        symbolSelection.value[key] = !symbolSelection.value[key];
+        options.symbols.value[key][kana] = !options.symbols.value[key][kana];
     }
 }
 
@@ -44,13 +47,23 @@ function toggleRow(row: number): void {
     for (let i: number = start; i < start + width; i++) {
         const key: Romaji | null = table[i];
         if (!key) continue;
-        symbolSelection.value[key] = !symbolSelection.value[key];
+        options.symbols.value[key][kana] = !options.symbols.value[key][kana];
     }
 }
 
 function toggle(row: number, col: number): void {
     const key: Romaji = table[at(row, col)]!;
-    symbolSelection.value[key] = !symbolSelection.value[key];
+    options.symbols.value[key][kana] = !options.symbols.value[key][kana];
+}
+
+function isAllSelected(): string {
+    for (let i: number = 0; i < table.length; i++) {
+        const key: Romaji | null = table[i];
+        if (!key) continue;
+        if (!options.symbols.value[key][kana]) return 'inactive';
+    }
+
+    return 'active';
 }
 
 function isRowSelected(row: number): string {
@@ -58,26 +71,31 @@ function isRowSelected(row: number): string {
     for (let i: number = start; i < start + width; i++) {
         const key: Romaji | null = table[i];
         if (!key) continue;
-        if (symbolSelection.value[key]) return 'active';
+        if (!options.symbols.value[key][kana]) return 'inactive';
     }
 
-    return 'inactive';
+    return 'active';
 }
 
 function isColSelected(col: number): string {
     for (let i: number = 1; i <= height; i++) {
         const key: Romaji | null = table[at(i, col)];
         if (!key) continue;
-        if (symbolSelection.value[key]) return 'active';
+        if (!options.symbols.value[key][kana]) return 'inactive';
     }
 
-    return 'inactive';
+    return 'active';
 }
 
 function isSelected(row: number, col: number): string | null {
     const key: Romaji | null = table[at(row, col)];
     if (!key) return null;
-    return symbolSelection.value[key] ? 'active' : 'inactive';
+    return options.symbols.value[key][kana] ? 'active' : 'inactive';
+}
+
+function getQuizElement(row: number, col: number): IQuizElement {
+    const key = table[at(row, col)]!;
+    return { key: key, kana: kana };
 }
 </script>
 
@@ -87,6 +105,7 @@ function isSelected(row: number, col: number): string | null {
             <tr>
                 <th scope="col">
                     <button
+                        :class="isAllSelected()"
                         class="col-select"
                         v-on:click="toggleAll"
                     ></button>
@@ -121,7 +140,7 @@ function isSelected(row: number, col: number): string | null {
                         v-if="table[at(row, col)] != null"
                     >
                         <Syllable
-                            v-bind:romaji="table[at(row, col)]!"
+                            v-bind:quiz-element="getQuizElement(row, col)"
                         />
                     </button>
                 </td>

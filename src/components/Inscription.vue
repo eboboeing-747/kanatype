@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { options } from '@/common/options';
 import { onMounted, ref, type Ref } from 'vue'
-import { renderRomaji } from '@/common/options';
 
 const emit = defineEmits(['onCompleted']);
 
@@ -48,7 +48,7 @@ function updateInput(event: KeyboardEvent): void {
 }
 
 function getClass(letter: string, index: number): string {
-    if (!renderRomaji.value) return 'hidden';
+    if (!options.romaji.value) return 'hidden';
     if (index > input.value.length - 1) return 'empty';
     if (input.value[index] === letter) return 'correct';
     else return 'incorrect';

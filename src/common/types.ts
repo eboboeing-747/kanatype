@@ -1,4 +1,4 @@
-import type { Romaji } from "./quiz";
+import type { Romaji } from "./options";
 
 export interface ISyllable {
     romaji: Romaji,

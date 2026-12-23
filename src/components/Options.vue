@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, useTemplateRef, type Ref } from 'vue';
-import { lengthSelection, length, isTyping, renderRomaji } from '@/common/options.ts';
+import { lengths, isTyping, options, } from '@/common/options.ts';
 import Palette from './Palette.vue';
 
 const palette = useTemplateRef('palette');
@@ -9,7 +9,7 @@ const emit = defineEmits(['onSelection']);
 
 function onSelection(length: number) {
     if (isTyping.value) { return; }
-    lengthSelection.value = length;
+    options.length.value = length;
     emit('onSelection');
 }
 </script>
@@ -26,13 +26,13 @@ function onSelection(length: number) {
             <p>render romaji</p>
             <input
                 type="checkbox"
-                v-on:change="renderRomaji = !renderRomaji"
+                v-on:change="options.romaji.value = !options.romaji.value"
             >
         </div>
         <div class="length">
             <button
-                v-for="length in length"
-                v-bind:class="length == lengthSelection ? 'active' : 'inactive'"
+                v-for="length in lengths"
+                v-bind:class="length == options.length.value ? 'active' : 'inactive'"
                 v-on:click="onSelection(length)"
             >
                 {{ length }}
