@@ -56,18 +56,21 @@ export type IQuizElement = {
 }
 
 export function generateQuiz(): IQuizElement[] {
-    let quiz: IQuizElement[] = [];
-    const syllables: Romaji[] = (Object
-        .keys(options.symbols.value) as Romaji[])
-        .filter(key => options.symbols.value[key]) as Romaji[];
+    const opts = options.symbols.value;
+
+    const quiz: IQuizElement[] = [];
+    const inlined: IQuizElement[] = [];
 
     for (const kana of ['hiragana', 'katakana'] as Kana[]) {
-        for (let i: number = 0; i < options.length.value; i++) {
-            const key: Romaji =
-                syllables[Math.floor(Math.random() * syllables.length)];
-            quiz.push({ key: key, kana: kana });
+        for (const key in opts) {
+            if (!opts[key as Romaji][kana]) continue;
+            inlined.push({ key: key as Romaji, kana: kana});
         }
     }
 
+    for (let i = 0; i < options.length.value; i++)
+        quiz.push(inlined[Math.floor(Math.random() * inlined.length)]);
+
+    Object.freeze(quiz);
     return quiz;
 }
