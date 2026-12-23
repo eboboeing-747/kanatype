@@ -14,7 +14,9 @@
         "type-check": "vue-tsc --build"
     },
     "dependencies": {
+        "echarts": "^6.1.0",
         "vue": "^3.5.29",
+        "vue-echarts": "^8.4.0",
         "vue-router": "^5.0.3"
     },
     "devDependencies": {
